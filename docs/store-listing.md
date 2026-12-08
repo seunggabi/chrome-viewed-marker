@@ -3,6 +3,8 @@
 Text for the developer dashboard. Package: `dist/viewed-marker-<version>.zip` (`./build.sh`).
 Screenshot (1280x800): `docs/screenshot.png`. Icon (128x128): `icons/icon-128.png`.
 
+Item ID: `ibakfebicgfaibgmfjcdmmjbcignodjj` · https://chromewebstore.google.com/detail/ibakfebicgfaibgmfjcdmmjbcignodjj
+
 ## Store listing
 
 - **Name:** Viewed Marker
@@ -33,3 +35,4 @@ Source: https://github.com/seunggabi/chrome-viewed-marker
 - **Host permission justification (github.com):** The content script adds the checkboxes to GitHub pull request and issue pages.
 - **Remote code:** No.
 - **Data usage:** Does not collect or use any user data.
+- **Privacy policy URL:** https://github.com/seunggabi/chrome-viewed-marker/blob/main/PRIVACY.md
