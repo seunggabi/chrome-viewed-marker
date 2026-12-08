@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and ideas
+    url: https://github.com/seunggabi/chrome-viewed-marker/discussions
+    about: Ask and discuss here
+  - name: Built-in GitHub support (community discussion 215099)
+    url: https://github.com/orgs/community/discussions/215099
+    about: Upvote a private "Viewed" marker in GitHub itself

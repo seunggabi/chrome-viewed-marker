@@ -1,0 +1,25 @@
+name: release
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Is the version new?
+        id: ver
+        run: |
+          v=$(sed -n 's/.*"version": *"\([^"]*\)".*/\1/p' manifest.json)
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          if git ls-remote --exit-code --tags origin "refs/tags/v$v" >/dev/null; then echo "new=false" >> "$GITHUB_OUTPUT"; else echo "new=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Build and check
+        run: ./build.sh
+      - name: Tag and release
+        if: github.event_name == 'push' && steps.ver.outputs.new == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./build.sh release
