@@ -9,7 +9,13 @@
     '.js-issue-row a[id^="issue_"]',
   ];
   const ROWS = 'li, [role="listitem"], .js-issue-row';
-  const PAGE_TITLE = 'h1 [data-testid="issue-title"], h1 .js-issue-title';
+  // The title on a PR / issue page. GitHub serves several page layouts.
+  const PAGE_TITLE = [
+    'h1 [data-testid="issue-title"]',
+    'h1 > [class*="markdownTitle"]',
+    'h1 > .markdown-title',
+    'h1 .js-issue-title',
+  ].join(',');
 
   let viewed = {}; // { "owner/repo#123": { at: <ms when marked> } }
   let hideViewed = false;
