@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Viewed Marker",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Privately mark GitHub pull requests and issues as viewed. Stored only in this browser.",
   "permissions": [
     "storage"

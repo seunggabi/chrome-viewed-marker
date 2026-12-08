@@ -9,6 +9,7 @@
     '.js-issue-row a[id^="issue_"]',
   ];
   const ROWS = 'li, [role="listitem"], .js-issue-row';
+  const PAGE_TITLE = 'h1 [data-testid="issue-title"], h1 .js-issue-title';
 
   let viewed = {}; // { "owner/repo#123": { at: <ms when marked> } }
   let hideViewed = false;
@@ -153,29 +154,47 @@
     }
   }
 
-  // On a PR / issue page, a small floating toggle for the item itself.
+  // On a PR / issue page: a checkbox in front of the title, like in the lists.
+  // If the title cannot be found, fall back to a floating button.
   function scanItemPage() {
     const key = keyFromPath(
       location.pathname.replace(/\/(files|commits|checks|changes)(\/.*)?$/, '')
     );
-    let btn = document.querySelector('.ghv-page-toggle');
-    if (!key) {
-      if (btn) btn.remove();
+    const title = key ? document.querySelector(PAGE_TITLE) : null;
+    let inline = document.querySelector('.ghv-title-toggle');
+    let floating = document.querySelector('.ghv-page-toggle');
+
+    if (
+      inline &&
+      (!title || inline.dataset.ghvKey !== key || inline.nextElementSibling !== title)
+    ) {
+      inline.remove();
+      inline = null;
+    }
+    if (floating && (!key || title || floating.dataset.ghvKey !== key)) {
+      floating.remove();
+      floating = null;
+    }
+    if (!key) return;
+
+    const state = stateOf(key);
+    if (title) {
+      if (!inline) {
+        inline = makeButton(key);
+        inline.classList.add('ghv-title-toggle');
+        title.before(inline);
+      }
+      paint(inline, state);
       return;
     }
-    if (btn && btn.dataset.ghvKey !== key) {
-      btn.remove();
-      btn = null;
+    if (!floating) {
+      floating = makeButton(key);
+      floating.classList.add('ghv-page-toggle');
+      document.body.append(floating);
     }
-    if (!btn) {
-      btn = makeButton(key);
-      btn.classList.add('ghv-page-toggle');
-      document.body.append(btn);
-    }
-    const state = stateOf(key);
-    paint(btn, state);
+    paint(floating, state);
     const label = state ? 'Viewed' : 'Mark viewed';
-    if (btn.textContent !== label) btn.textContent = label;
+    if (floating.textContent !== label) floating.textContent = label;
   }
 
   function scan() {

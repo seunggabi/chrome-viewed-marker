@@ -43,6 +43,16 @@
   display: none !important;
 }
 
+.ghv-toggle.ghv-title-toggle {
+  width: 22px;
+  height: 22px;
+  margin-right: 10px;
+  border-radius: 5px;
+  font-size: 15px;
+  line-height: 20px;
+  vertical-align: middle;
+}
+
 .ghv-toggle.ghv-page-toggle {
   position: fixed;
   right: 16px;
