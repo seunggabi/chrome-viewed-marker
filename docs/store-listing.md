@@ -5,6 +5,8 @@ Screenshot (1280x800): `docs/screenshot.png`. Icon (128x128): `icons/icon-128.pn
 
 Item ID: `ibakfebicgfaibgmfjcdmmjbcignodjj` · https://chromewebstore.google.com/detail/ibakfebicgfaibgmfjcdmmjbcignodjj
 
+Whale Store ID: `bpapdopeeonajpbkcmaadgfkhihijcol` · https://store.whale.naver.com/detail/bpapdopeeonajpbkcmaadgfkhihijcol (category 생산성, keywords: github, pull request, issue, viewed, review)
+
 ## Store listing
 
 - **Name:** Viewed Marker
