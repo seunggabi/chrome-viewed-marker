@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body { width: 240px; margin: 12px; font: 13px/1.5 system-ui, sans-serif; }
+      h1 { margin: 0 0 8px; font-size: 14px; }
+      p { margin: 0 0 10px; }
+      label { display: flex; gap: 6px; align-items: center; margin-bottom: 10px; }
+      .row { display: flex; gap: 6px; }
+      button { flex: 1; padding: 4px 6px; font: inherit; cursor: pointer; }
+      #status { margin: 8px 0 0; min-height: 1.5em; color: #59636e; }
+    </style>
+  </head>
+  <body>
+    <h1>Viewed Marker</h1>
+    <p><span id="count">0</span> marked as viewed</p>
+    <label><input type="checkbox" id="hide" /> Hide viewed items in lists</label>
+    <div class="row">
+      <button id="export">Export</button>
+      <button id="import">Import</button>
+      <button id="clear">Clear</button>
+    </div>
+    <input type="file" id="file" accept="application/json" hidden />
+    <p id="status"></p>
+    <script src="popup.js"></script>
+  </body>
+</html>
