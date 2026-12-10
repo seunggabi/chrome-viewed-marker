@@ -24,6 +24,9 @@ node -e '
 node --check content.js
 node --check popup.js
 
+chrome_store="https://chromewebstore.google.com/detail/viewed-marker/ibakfebicgfaibgmfjcdmmjbcignodjj"
+whale_store="https://store.whale.naver.com/detail/bpapdopeeonajpbkcmaadgfkhihijcol"
+
 mkdir -p dist
 zip="dist/viewed-marker-$version.zip"
 rm -f "$zip"
@@ -31,5 +34,7 @@ zip -q -r "$zip" manifest.json content.js content.css popup.html popup.js icons
 echo "built $zip"
 
 if [ "${1:-}" = "release" ]; then
-  gh release create "v$version" "$zip" --title "v$version" --generate-notes --target "$(git rev-parse HEAD)"
+  # The store links go above the generated notes.
+  notes="Install: [Chrome Web Store]($chrome_store) · [Whale Store]($whale_store)"
+  gh release create "v$version" "$zip" --title "v$version" --notes "$notes" --generate-notes --target "$(git rev-parse HEAD)"
 fi
