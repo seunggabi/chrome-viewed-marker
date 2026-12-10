@@ -6,7 +6,7 @@
 [![Chrome MV3](https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4?logo=googlechrome&logoColor=white)](https://developer.chrome.com/docs/extensions/mv3/intro/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-**[⬇ Download latest](https://github.com/seunggabi/chrome-viewed-marker/releases/latest)** · `chrome://extensions` → Developer mode → Load unpacked
+**[Chrome Web Store](https://chromewebstore.google.com/detail/viewed-marker/ibakfebicgfaibgmfjcdmmjbcignodjj)** · **[Whale Store](https://store.whale.naver.com/detail/bpapdopeeonajpbkcmaadgfkhihijcol)** · [Download latest](https://github.com/seunggabi/chrome-viewed-marker/releases/latest)
 
 Privately mark GitHub pull requests and issues as viewed.
 
@@ -32,6 +32,11 @@ makes no network requests and sends nothing to GitHub or anywhere else. The
 only permission it asks for is `storage`.
 
 ## Install
+
+- Chrome, Edge, Brave and other Chromium browsers: [Chrome Web Store](https://chromewebstore.google.com/detail/viewed-marker/ibakfebicgfaibgmfjcdmmjbcignodjj)
+- Whale: [Whale Store](https://store.whale.naver.com/detail/bpapdopeeonajpbkcmaadgfkhihijcol)
+
+To load it by hand instead:
 
 1. Download the zip from the [latest release](https://github.com/seunggabi/chrome-viewed-marker/releases/latest) and unzip it, or clone this repository.
 2. Open `chrome://extensions` (`whale://extensions` in Whale).
